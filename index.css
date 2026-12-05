@@ -1,10 +1,13 @@
 /* index.css — the generated deck index (site/index.html.tmpl). Tokens only; two palettes chosen
-   by the reader's colour-scheme preference (light: Catppuccin Latte, dark: Catppuccin Mocha). */
+   by the reader's colour-scheme preference (light: Catppuccin Latte, dark: Catppuccin Mocha).
+   Light text tokens are deepened to 4.5:1 on surface and base: accent = Latte blue darkened,
+   muted = Latte subtext1 (claude-base presentations-publish-pf increment-index-uiux-2026-12-05). */
 :root {
   --base: #eff1f5; --surface: #e6e9ef; --border: #ccd0da;
-  --text: #4c4f69; --muted: #6c6f85; --accent: #1e66f5;
+  --text: #4c4f69; --muted: #5c5f77; --accent: #1a5ad9;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius-sm: 4px;
+  --measure: 72ch; /* reading measure for prose ("cap prose, never a page") */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -14,11 +17,12 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--base); color: var(--text); font-family: var(--font); line-height: 1.5; }
-.page { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
+.page { padding: 48px 16px; }
 .page-head h1 { margin: 0 0 8px; font-size: 1.8rem; font-weight: 700; }
-.lead { margin: 0 0 32px; color: var(--muted); }
+.lead { margin: 0 0 32px; color: var(--muted); max-width: var(--measure); }
 kbd { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 4px; font-size: 0.85em; }
-.decks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.decks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 36ch), 1fr)); } /* tiles take the width */
 .deck { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
 .deck-link { display: block; color: var(--accent); font-weight: 600; text-decoration: none; }
 .deck-link:hover, .deck-link:focus-visible { text-decoration: underline; }
